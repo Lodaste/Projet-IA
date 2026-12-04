@@ -5,10 +5,10 @@ import java.util.List;
 
 public class BaseFaits 
 {
-    List<Fait> faits;
+    List<Fait0> faits;
     TypeBF type;
 
-    public BaseFaits(List<Fait> faits, TypeBF type)
+    public BaseFaits(List<Fait0> faits, TypeBF type)
     {
         this.faits = faits;
         this.type = type;
@@ -20,23 +20,23 @@ public class BaseFaits
         this.type = type;
     }
 
-    public void add(Fait fait)
+    public void add(Fait0 fait)
     {
         faits.addLast(fait);
     }
 
     public boolean contains(String mot) //retourne Vrai si le mot est dans dans la base de fait
     {
-        for (Fait fait : faits) {
+        for (Fait0 fait : faits) {
             if(fait.mot().equals(mot))
                 return true;
         }
         return false;
     }
 
-    public boolean belongs(Fait but)
+    public boolean belongs(Fait0 but)
     {
-        for (Fait fait : faits) 
+        for (Fait0 fait : faits) 
         {
             if(fait.mot().equals(but.mot()) && fait.VraiOuFaux() == but.VraiOuFaux())
                 return true;
@@ -46,7 +46,7 @@ public class BaseFaits
 
     public boolean VF (String mot)
     {
-        for (Fait fait : faits) {
+        for (Fait0 fait : faits) {
             if(fait.mot().equals(mot))
                 return fait.VraiOuFaux();
         }
@@ -68,13 +68,13 @@ public class BaseFaits
       
             
         String result = "--"+typeS+"--\n\n  ";
-        for (Fait fait : faits) {
+        for (Fait0 fait : faits) {
             result += fait.toString() + "\n  ";
         }
         return result += "\n--"+typeS+"--\n";
     }
 
-    public List<Fait> getFaits()
+    public List<Fait0> getFaits()
     {
         return faits;
     }

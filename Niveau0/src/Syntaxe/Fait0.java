@@ -1,6 +1,6 @@
 package Syntaxe;
 
-public record Fait(String mot, boolean VraiOuFaux)
+public record Fait0(String mot, boolean VraiOuFaux)
 {
     @Override
     public String toString()
@@ -8,7 +8,7 @@ public record Fait(String mot, boolean VraiOuFaux)
         return VraiOuFaux ? mot : "NON " + mot;
     }
 
-    public Fait(String mot)
+    public Fait0(String mot)
     {
         this(mot, true);
     }

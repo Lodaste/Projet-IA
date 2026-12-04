@@ -6,7 +6,7 @@ import java.util.Scanner;
 
 import Syntaxe.BaseFaits;
 import Syntaxe.BaseRegles;
-import Syntaxe.Fait;
+import Syntaxe.Fait0;
 import Syntaxe.Regle;
 import Syntaxe.TypeBF;
 public class MoteurZERO
@@ -23,11 +23,11 @@ public class MoteurZERO
     BaseFaits demandables; // Faire un type propre
 
 
-    public boolean VF (Fait f) {return BF.VF(f.mot());}
+    public boolean VF (Fait0 f) {return BF.VF(f.mot());}
 
     public boolean VA (String mot, Regle r)
     {
-        for (Fait f : r.antecedent()) //Chercher le mot dans les antécédants de la règle
+        for (Fait0 f : r.antecedent()) //Chercher le mot dans les antécédants de la règle
         {
             if (f.mot().equals(mot)) 
                 return f.VraiOuFaux(); //Retourner sa valeur
@@ -37,7 +37,7 @@ public class MoteurZERO
 
     public boolean VC (String mot, Regle r)
     {
-        for (Fait f : r.consequent()) //Chercher le mot dans les conséquents de la règle
+        for (Fait0 f : r.consequent()) //Chercher le mot dans les conséquents de la règle
         {
             if (f.mot().equals(mot)) 
                 return f.VraiOuFaux(); //Retourner sa valeur
@@ -66,7 +66,7 @@ public class MoteurZERO
                 regle = iterator.next();
                 boolean declenchable = true; //règle déclenchable ?
 
-                for (Fait fait : regle.antecedent()) 
+                for (Fait0 fait : regle.antecedent()) 
                 {
                     if (declenchable) 
                     {
@@ -77,7 +77,7 @@ public class MoteurZERO
 
                 if (declenchable)
                 {
-                    for (Fait fait : regle.consequent())  //Ajout des conséquents dans la base de fait
+                    for (Fait0 fait : regle.consequent())  //Ajout des conséquents dans la base de fait
                     {
                         BF.add(fait);
                     }
@@ -97,7 +97,7 @@ public class MoteurZERO
 
     }
 
-    public void chainageArriere(Fait but)
+    public void chainageArriere(Fait0 but)
     {
         System.out.println(BF.toString());
         System.out.println(BR.toString());
@@ -112,7 +112,7 @@ public class MoteurZERO
             System.out.println("Le fait " + but.toString() + " n'a pas pu être déduis");  
     }
 
-    private boolean demo(Fait but)
+    private boolean demo(Fait0 but)
     {
         boolean dem = false;
 
@@ -146,12 +146,12 @@ public class MoteurZERO
     }
 
 
-    private boolean verif(List<Fait> B)
+    private boolean verif(List<Fait0> B)
     {
         
         boolean verite = true;
 
-        for (Fait fait : B) 
+        for (Fait0 fait : B) 
         {
             if (verite)
             {
@@ -164,7 +164,7 @@ public class MoteurZERO
     // À déclarer une seule fois dans la classe
 private static final Scanner scanner = new Scanner(System.in);
 
-private boolean question(Fait but)
+private boolean question(Fait0 but)
 {
     while (true)
     {
@@ -190,21 +190,21 @@ private boolean question(Fait but)
     }
 }
 
-    public ArrayList<Fait> faitsDemandables() 
+    public ArrayList<Fait0> faitsDemandables() 
     {
-        ArrayList<Fait> demandables = new ArrayList<>();
+        ArrayList<Fait0> demandables = new ArrayList<>();
         boolean estConsequence = false;
-        ArrayList<Fait> antecedents = new ArrayList<>();
+        ArrayList<Fait0> antecedents = new ArrayList<>();
 
         for(Regle regle : BR.getRegles())
         {
-            for (Fait fait : regle.antecedent())
+            for (Fait0 fait : regle.antecedent())
             {
                 antecedents.add(fait);
             }
         }
 
-        for (Fait fait : antecedents) 
+        for (Fait0 fait : antecedents) 
         {
             for(Regle regle : BR.getRegles()) 
             {
