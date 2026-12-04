@@ -6,15 +6,18 @@ import java.util.List;
 public class BaseFaits 
 {
     List<Fait> faits;
+    TypeBF type;
 
-    public BaseFaits(List<Fait> faits)
+    public BaseFaits(List<Fait> faits, TypeBF type)
     {
         this.faits = faits;
+        this.type = type;
     }
 
-    public BaseFaits()
+    public BaseFaits(TypeBF type)
     {
         faits = new ArrayList<>();
+        this.type = type;
     }
 
     public void add(Fait fait)
@@ -53,11 +56,32 @@ public class BaseFaits
     @Override 
     public String toString()
     {
-        String result = "---Base de faits---\n\n  ";
+        String typeS ="";
+        switch (type)
+        {
+            case FAITS_INITIAUX ->  typeS = "Fait initiaux";
+            case DEMANDABLES -> typeS = "Demandables";
+            case FAITS_FINAUX -> typeS = "Faits finaux";
+        
+            default -> typeS = "Erreur Type";    
+        }
+      
+            
+        String result = "--"+typeS+"--\n\n  ";
         for (Fait fait : faits) {
             result += fait.toString() + "\n  ";
         }
-        return result += "\n---Base de faits---\n";
+        return result += "\n--"+typeS+"--\n";
+    }
+
+    public List<Fait> getFaits()
+    {
+        return faits;
+    }
+
+    public void setType(TypeBF type)
+    {
+        this.type = type;
     }
 
 }

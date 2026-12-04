@@ -1,30 +1,26 @@
 
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Scanner;
 
 import Syntaxe.BaseFaits;
+import Syntaxe.BaseRegles;
 import Syntaxe.Fait;
 import Syntaxe.Regle;
+import Syntaxe.TypeBF;
 public class MoteurZERO
 {
     public MoteurZERO(List<Regle> BR, BaseFaits BF) 
     {
-        this.BR = BR;
+        this.BR = new BaseRegles(BR); //A faire proprement avec les paquets de règles
         this.BF = BF;
-
     }
 
-    public MoteurZERO(List<Regle> BR, BaseFaits BF, List<String> demandables) 
-    {
-        this.BR = BR;
-        this.BF = BF;
-        this.demandables = demandables;
-    }
-    List<Regle> BR;
+   BaseRegles BR;
     BaseFaits BF;
 
-    List<String> demandables; // Faire un type propre
+    BaseFaits demandables; // Faire un type propre
 
 
     public boolean VF (Fait f) {return BF.VF(f.mot());}
@@ -54,13 +50,16 @@ public class MoteurZERO
 
     public void chainageAvant()
     {
+        BF.setType(TypeBF.FAITS_INITIAUX);
+        System.out.println(BF.toString());
+        System.out.println(BR.toString());
         inference = true;
         nbrInf = 0;
         Regle regle;
         while (inference)
         {
             inference = false;
-            Iterator<Regle> iterator = BR.iterator(); //Utilisation Iterator car possible suppression d'une règle de la BR plus tard
+            Iterator<Regle> iterator = BR.getRegles().iterator(); //Utilisation Iterator car possible suppression d'une règle de la BR plus tard
 
             while (iterator.hasNext()) 
             {
@@ -93,12 +92,20 @@ public class MoteurZERO
             }
         }
 
+        BF.setType(TypeBF.FAITS_FINAUX);
         System.out.println(BF.toString());
 
     }
 
     public void chainageArriere(Fait but)
     {
+        System.out.println(BF.toString());
+        System.out.println(BR.toString());
+        demandables = new BaseFaits(faitsDemandables(), TypeBF.DEMANDABLES);
+        System.out.println(demandables.toString());
+
+        System.out.println("  --> On veut prouver : " + but.toString());
+
         if(demo(but))
             System.out.println("Le fait " + but.toString() + " est bien déductible"); 
         else
@@ -113,7 +120,7 @@ public class MoteurZERO
         dem = BF.belongs(but); // Si le but est dans la BF -> vrai sinon faux
 
         //*Deuxième cas : rechercher si b détectible à partir de BR UNION BF
-        for (Regle regle : BR) //pour tout r qui appartient à la BR
+        for (Regle regle : BR.getRegles()) //pour tout r qui appartient à la BR
         {
             if (regle.belongsInConsequent(but)) // et b qui appartient aux Conséquents de la règle courante
             {
@@ -154,20 +161,61 @@ public class MoteurZERO
         }
         return verite;
     }
+    // À déclarer une seule fois dans la classe
+private static final Scanner scanner = new Scanner(System.in);
 
-    private boolean question(Fait but )
+private boolean question(Fait but)
+{
+    while (true)
     {
-        try ( Scanner scanner = new Scanner( System.in ) )
-        {    
-            while (scanner.hasNextBoolean()) 
-            {
-                System.out.print( "Quel valeur apportez vous au fait "+but.toString()+" ? Vrai (1) ou Faux (0) ?" );
-                return scanner.nextBoolean();
-            }    
+        System.out.print("Quelle valeur apportez-vous au fait " + but.toString() + " ? Vrai (1) ou Faux (0) ? ");
+
+        if (!scanner.hasNextLine())
+        {
+            System.out.println("Erreur lors de la demande, la valeur du fait a été attribuée à Faux");
+            return false;
         }
-        
-        System.out.println("Erreur lors de la demande, la valeur du fait a été attribué à Faux");
-        return false;
+
+        String saisie = scanner.nextLine().trim();
+
+        switch (saisie.toLowerCase())
+        {
+            case "1": case "vrai": case "true":
+                return true;
+            case "0": case "faux": case "false":
+                return false;
+            default:
+                System.out.println("Saisie invalide, merci de répondre par 1 ou 0.");
+        }
+    }
+}
+
+    public ArrayList<Fait> faitsDemandables() 
+    {
+        ArrayList<Fait> demandables = new ArrayList<>();
+        boolean estConsequence = false;
+        ArrayList<Fait> antecedents = new ArrayList<>();
+
+        for(Regle regle : BR.getRegles())
+        {
+            for (Fait fait : regle.antecedent())
+            {
+                antecedents.add(fait);
+            }
+        }
+
+        for (Fait fait : antecedents) 
+        {
+            for(Regle regle : BR.getRegles()) 
+            {
+                if(regle.belongsInConsequent(fait) || BF.belongs(fait)) 
+                estConsequence = true;
+            }
+            if(!estConsequence) 
+                demandables.add(fait);
+            estConsequence = false;
+        }
+        return demandables;
     }
 
 
