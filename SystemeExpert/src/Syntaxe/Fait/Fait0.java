@@ -1,6 +1,6 @@
-package Syntaxe;
+package Syntaxe.Fait;
 
-public record Fait0(String mot, boolean VraiOuFaux)
+public record Fait0(String mot, boolean VraiOuFaux) implements Fait
 {
     @Override
     public String toString()

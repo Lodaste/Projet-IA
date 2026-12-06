@@ -1,56 +1,58 @@
-package Syntaxe;
+package Syntaxe.BaseFait;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class BaseFaits 
+import Syntaxe.TypeBF;
+import Syntaxe.Fait.Fait0;
+import Syntaxe.Fait.Fait0PLUS;
+import Syntaxe.Fait.Valeur;
+
+public class BaseFait0PLUS implements BaseFait
 {
-    List<Fait0> faits;
+    List<Fait0PLUS> faits;
     TypeBF type;
 
-    public BaseFaits(List<Fait0> faits, TypeBF type)
-    {
+
+
+    
+    public BaseFait0PLUS(List<Fait0PLUS> faits, TypeBF type) {
         this.faits = faits;
         this.type = type;
     }
 
-    public BaseFaits(TypeBF type)
-    {
+    public BaseFait0PLUS(TypeBF type) {
         faits = new ArrayList<>();
         this.type = type;
     }
 
-    public void add(Fait0 fait)
+    public Fait0PLUS faitFromBF (String mot)
     {
-        faits.addLast(fait);
+        for (Fait0PLUS fait : faits) 
+        {
+            if(fait.mot().equals(mot))
+                return fait;
+        }
+        throw new IllegalArgumentException("Mot absent : " + mot); //Si aucun mot n'est trouvé ce n'est pas normal
     }
 
     public boolean contains(String mot) //retourne Vrai si le mot est dans dans la base de fait
     {
-        for (Fait0 fait : faits) {
+        for (Fait0PLUS fait : faits) {
             if(fait.mot().equals(mot))
                 return true;
         }
         return false;
     }
 
-    public boolean belongs(Fait0 but)
+    public void add(Fait0PLUS fait)
     {
-        for (Fait0 fait : faits) 
-        {
-            if(fait.mot().equals(but.mot()) && fait.VraiOuFaux() == but.VraiOuFaux())
-                return true;
-        }
-        return false;
+        faits.addLast(fait);
     }
 
-    public boolean VF (String mot)
+    public void setType(TypeBF type)
     {
-        for (Fait0 fait : faits) {
-            if(fait.mot().equals(mot))
-                return fait.VraiOuFaux();
-        }
-        return false;
+        this.type = type;
     }
 
     @Override 
@@ -68,20 +70,9 @@ public class BaseFaits
       
             
         String result = "--"+typeS+"--\n\n  ";
-        for (Fait0 fait : faits) {
+        for (Fait0PLUS fait : faits) {
             result += fait.toString() + "\n  ";
         }
         return result += "\n--"+typeS+"--\n";
     }
-
-    public List<Fait0> getFaits()
-    {
-        return faits;
-    }
-
-    public void setType(TypeBF type)
-    {
-        this.type = type;
-    }
-
 }

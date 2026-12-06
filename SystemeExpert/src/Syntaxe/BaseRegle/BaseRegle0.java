@@ -1,12 +1,14 @@
-package Syntaxe;
+package Syntaxe.BaseRegle;
 
 import java.util.List;
 
-public class BaseRegles 
-{
-    List<Regle> regles;
+import Syntaxe.Regle.Regle0;
 
-    public BaseRegles (List<Regle> regles)
+public class BaseRegle0 implements BaseRegle
+{
+    List<Regle0> regles;
+
+    public BaseRegle0 (List<Regle0> regles)
     {
         this.regles = regles;
     }
@@ -16,7 +18,7 @@ public class BaseRegles
     {
         String result ="--Règles--\n\n";
 
-        for (Regle regle : regles) 
+        for (Regle0 regle : regles) 
         {
             result += regle.toString()+"\n";
         }
@@ -24,7 +26,7 @@ public class BaseRegles
         return result += "\n--Règles--\n";
     }
     
-    public List<Regle> getRegles()
+    public List<Regle0> getRegles()
     {
         return regles;
     }
