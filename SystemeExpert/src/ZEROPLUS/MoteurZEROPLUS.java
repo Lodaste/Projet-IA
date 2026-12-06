@@ -23,18 +23,32 @@ public class MoteurZEROPLUS
         this.BF = BF;
     }
 
+    private static Fait0PLUS simplifierBooleen(Fait0PLUS f)
+    {
+        if (f.valeur() instanceof Valeur.Booleen b && f.operation() == TypeOperation.DIFFERENT)
+        {
+            return new Fait0PLUS(f.mot(), TypeOperation.EGAL, new Valeur.Booleen(!b.valeur()));
+        }
+        return f;
+    }
     
 
     /** Vrai si le fait connu garantit la condition. */
     public static boolean satisfait(Fait0PLUS fait, Fait0PLUS condition)
     {
-        Fait0PLUS f = fait.normaliser();
-        Fait0PLUS c = condition.normaliser();
+        Fait0PLUS f = simplifierBooleen(fait.normaliser());
+        Fait0PLUS c = simplifierBooleen(condition.normaliser());
 
         if (!f.mot().equalsIgnoreCase(c.mot()))
         {
             return false;
         }
+
+        if (!f.valeur().memeFamille(c.valeur()))
+        {
+            return false;
+        }
+
 
         Valeur vf = f.valeur();
         Valeur vc = c.valeur();
@@ -89,8 +103,8 @@ public class MoteurZEROPLUS
     public void chainageAvant()
     {
         BF.setType(TypeBF.FAITS_INITIAUX);
-        System.out.println("----\n" + BF.toString());
-        System.out.println("----\n" +BR.toString());
+        System.out.println(BF.toString());
+        System.out.println(BR.toString());
         inference = true;
         nbrInf = 0;
         Regle0PLUS regle;

@@ -71,9 +71,16 @@ public sealed interface Valeur permits Valeur.Entier, Valeur.Booleen, Valeur.Tex
             case INFERIEUR     -> c < 0;
             case INFERIEUREGAL -> c <= 0;
             case EGAL          -> c == 0;
-            case DIFFERENT     -> c != 0;
+            case DIFFERENT     -> c != 0;   
         };
     }
 
+
+    
+    default boolean memeFamille(Valeur autre)
+    {
+        if (this.estNumerique() && autre.estNumerique()) return true;
+        return this.getClass() == autre.getClass();
+    }
     default boolean estNumerique() { return this instanceof Entier || this instanceof Reel; }
 }
