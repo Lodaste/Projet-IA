@@ -1,12 +1,19 @@
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Scanner;
+import java.util.Set;
 
 import Syntaxe.TypeBF;
 import Syntaxe.BaseFait.BaseFait0PLUS;
+import Syntaxe.BaseFait.BaseFaits0;
 import Syntaxe.BaseRegle.BaseRegle0PLUS;
+import Syntaxe.Fait.Fait0;
 import Syntaxe.Fait.Fait0PLUS;
 import Syntaxe.Fait.TypeOperation;
 import Syntaxe.Fait.Valeur;
+import Syntaxe.Regle.Regle0;
 import Syntaxe.Regle.Regle0PLUS;
 
 public class MoteurZEROPLUS
@@ -14,7 +21,7 @@ public class MoteurZEROPLUS
     BaseRegle0PLUS BR;
     BaseFait0PLUS BF;
 
-    private BaseFait0PLUS demandables; // Faire un type propre
+    private HashSet<String> demandables; // Faire un type propre
 
 
     public MoteurZEROPLUS(List<Regle0PLUS> BR, BaseFait0PLUS BF) 
@@ -148,4 +155,147 @@ public class MoteurZEROPLUS
         System.out.println("----\n" +BF.toString());
 
     }
+
+    public void chainageArriere(Fait0PLUS but)
+    {
+        System.out.println(BF.toString());
+        System.out.println(BR.toString());
+        demandables = new HashSet<>(faitsDemandables());
+        System.out.println(demandables.toString());
+
+        System.out.println("  --> On veut prouver : " + but.toString());
+
+        if(demo(but))
+            System.out.println("Le fait " + but.toString() + " est bien déductible"); 
+        else
+            System.out.println("Le fait " + but.toString() + " n'a pas pu être déduis"); 
+    }
+
+    private boolean demo(Fait0PLUS but)
+    {
+        boolean dem = false;
+
+        //*Premier cas évident
+        dem = conditionVraie(but); // Si le but est dans la BF -> vrai sinon faux
+
+        //*Deuxième cas : rechercher si b détectible à partir de BR UNION BF
+        for (Regle0PLUS regle : BR.getRegles()) //pour tout r qui appartient à la BR
+        {
+            if (peutConclure(regle, but)) // et b qui appartient aux Conséquents de la règle courante
+            {
+                //TANT que dem = faux : dem <-VERIF
+                if(!dem)
+                {
+                    dem = verif(regle.antecedent());
+                }
+            }
+        }
+
+        //*Troisième cas : sinon : voir si b est demandable */
+        if(!dem && demandables.contains(but.mot())) //-Si le but est dans les demandables
+        {//Plus des faits mais des mots (par rapport au niveau 0) donc ->
+            demandables.remove(but.mot());          // ne jamais redemander
+            Fait0PLUS reponse = question(but.mot());
+            if (reponse != null)
+                BF.add(reponse);
+            return conditionVraie(but); 
+        }
+
+
+        if(dem)
+            BF.add(but);
+        
+        return dem;
+    }
+
+    private boolean verif(List<Fait0PLUS> B)
+    {
+        
+        boolean verite = true;
+
+        for (Fait0PLUS fait : B) 
+        {
+            if (verite)
+            {
+                verite = demo(fait);
+            }
+                
+        }
+        return verite;
+    }
+
+    private final Scanner clavier = new Scanner(System.in);
+
+private Fait0PLUS question(String mot)
+{
+    System.out.print(mot + " ? ");
+    String saisie = clavier.nextLine().trim();
+    if (saisie.isEmpty())
+        return null; // l'utilisateur ne sait pas
+
+    return new Fait0PLUS(mot, TypeOperation.EGAL, parserValeur(saisie));
+}
+
+private Valeur parserValeur(String s)
+{
+    if (s.equalsIgnoreCase("oui") || s.equalsIgnoreCase("true"))  return new Valeur.Booleen(true);
+    if (s.equalsIgnoreCase("non") || s.equalsIgnoreCase("false")) return new Valeur.Booleen(false);
+    try { return new Valeur.Entier(Integer.parseInt(s)); }    catch (NumberFormatException e) {}
+    try { return new Valeur.Reel(Double.parseDouble(s)); }    catch (NumberFormatException e) {}
+    return new Valeur.Texte(s);
+}
+
+    public HashSet<String> faitsDemandables() 
+    {
+        HashSet<String> demandables = new HashSet<>();
+        boolean estConsequence = false;
+        ArrayList<Fait0PLUS> antecedents = new ArrayList<>();
+
+        for(Regle0PLUS regle : BR.getRegles())
+        {
+            for (Fait0PLUS fait : regle.antecedent())
+            {
+                antecedents.add(fait);
+            }
+        }
+
+        for (Fait0PLUS fait : antecedents) 
+        {
+            for(Regle0PLUS regle : BR.getRegles()) 
+            {
+                if(regle.belongsInConsequent(fait) || BF.belongs(fait)) 
+                estConsequence = true;
+            }
+            if(!estConsequence) 
+                demandables.add(fait.mot());
+            estConsequence = false;
+        }
+        return demandables;
+    }
+
+    private boolean conditionVraie(Fait0PLUS condition)
+    {
+        for (Fait0PLUS connu : BF.getFaits()) // à adapter à ta BaseFait0PLUS
+        {
+            if (satisfait(connu, condition))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean peutConclure(Regle0PLUS regle, Fait0PLUS but)
+    {
+        for (Fait0PLUS cons : regle.consequent())
+        {
+            if (satisfait(cons, but))
+                return true;
+        }
+        return false;
+    }
+
+
+                //if(regle.belongsInConsequent(fait) || BF.belongs(fait)) 
+                //estConsequence = true;
 }

@@ -75,4 +75,19 @@ public class BaseFait0PLUS implements BaseFait
         }
         return result += "\n--"+typeS+"--\n";
     }
+
+    public List<Fait0PLUS> getFaits() {
+        return faits;
+    }
+
+    public boolean belongs(Fait0PLUS but)
+    {
+        for (Fait0PLUS fait : faits) 
+        {
+            if(fait.mot().equals(but.mot()))
+                return true;
+        }
+        return false;
+    }
+    
 }
