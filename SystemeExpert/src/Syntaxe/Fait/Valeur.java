@@ -30,14 +30,6 @@ public sealed interface Valeur permits Valeur.Entier, Valeur.Booleen, Valeur.Tex
         }
     }
 
-    default int comparer(Valeur autre)
-    {
-        if (this.estNumerique() && autre.estNumerique())
-        {
-            return Double.compare(this.enDouble(), autre.enDouble());
-        }
-        throw new IllegalArgumentException("Comparaison d'ordre impossible : " + this + " / " + autre);
-    }
 
     default double enDouble()
     {
@@ -63,15 +55,17 @@ public sealed interface Valeur permits Valeur.Entier, Valeur.Booleen, Valeur.Tex
             };
         }
 
-        int c = this.comparer(ref);
+        double a = this.enDouble();
+        double b = ref.enDouble();
+
         return switch (op)
         {
-            case SUPERIEUR     -> c > 0;
-            case SUPERIEUREGAL -> c >= 0;
-            case INFERIEUR     -> c < 0;
-            case INFERIEUREGAL -> c <= 0;
-            case EGAL          -> c == 0;
-            case DIFFERENT     -> c != 0;   
+            case SUPERIEUR     -> a > b;
+            case SUPERIEUREGAL -> a >= b;
+            case INFERIEUR     -> a < b;
+            case INFERIEUREGAL -> a <= b;
+            case EGAL          -> a == b;
+            case DIFFERENT     -> a != b;
         };
     }
 

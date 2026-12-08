@@ -43,65 +43,79 @@ public class MoteurZEROPLUS
     /** Vrai si le fait connu garantit la condition. */
     public static boolean satisfait(Fait0PLUS fait, Fait0PLUS condition)
     {
+        //Normaliser les faits
         Fait0PLUS f = simplifierBooleen(fait.normaliser());
         Fait0PLUS c = simplifierBooleen(condition.normaliser());
 
+        //Vérifier le mot
         if (!f.mot().equalsIgnoreCase(c.mot()))
         {
             return false;
         }
 
+        //Vérifier la sorte de valeur : Booléen, text, et (Entier | Réel)
         if (!f.valeur().memeFamille(c.valeur()))
         {
             return false;
         }
 
-
+        //Alors Seulement on peut considérer la valeur
         Valeur vf = f.valeur();
         Valeur vc = c.valeur();
 
-        // Cas principal : valeur exacte connue (pluie = 40)
+        // Cas principal (Fait = unTruc) : valeur exacte connue (pluie(mm) = 20)
         if (f.operation() == TypeOperation.EGAL)
-        {
+        {   //On veut savoir condition = autreTruc | condition > autreTruc ...
+            //Et on retourne le résultat avec 
             return vf.evaluer(c.operation(), vc);
         }
 
-        // Le fait est lui-même une contrainte non numérique
+        // Fait plus une valeur exacte ni un nombre
         if (!(vf.estNumerique() && vc.estNumerique()))
         {
             return f.operation() == c.operation() && vf.equals(vc);
+            //Si c'est le même opérateur pour les deux on vérifie si c'est la même valeur
+            // Oui age > beaucoup . Oui age > beaucoup renvoie Vrai 
         }
 
+
         // Contrainte vs contrainte (ex : pluie > 50 implique pluie > 30)
-        int cmp = vf.comparer(vc);
+        double a = vf.enDouble();
+        double b = vc.enDouble();
 
         return switch (f.operation())
         {
             case SUPERIEUR -> switch (c.operation())
             {
-                case SUPERIEUR, SUPERIEUREGAL, DIFFERENT -> cmp >= 0;
+                case SUPERIEUR, SUPERIEUREGAL, DIFFERENT -> a >= b;
+                /*                      Exemple
+                    Fait connu	Condition	Raisonnement	                                Transposition	Résultat
+                    x > 20	    x != 20	    20 est exclu, donc x ne peut pas valoir 20	    20 >= 20	    Vrai
+                    x > 20	    x != 10	    10 est exclu, donc x ne peut pas valoir 10	    20 >= 10	    Vrai
+                    x > 20	    x != 30	    30 est permis, donc x peut valoir 30 ou non	    20 >= 30	Incertain/Faux
+                */
                 default -> false;
             };
             case SUPERIEUREGAL -> switch (c.operation())
             {
-                case SUPERIEUR, DIFFERENT -> cmp > 0;
-                case SUPERIEUREGAL        -> cmp >= 0;
+                case SUPERIEUR, DIFFERENT -> a > b;
+                case SUPERIEUREGAL -> a >= b;
                 default -> false;
             };
             case INFERIEUR -> switch (c.operation())
             {
-                case INFERIEUR, INFERIEUREGAL, DIFFERENT -> cmp <= 0;
+                case INFERIEUR, INFERIEUREGAL, DIFFERENT -> a <= b;
                 default -> false;
             };
             case INFERIEUREGAL -> switch (c.operation())
             {
-                case INFERIEUR, DIFFERENT -> cmp < 0;
-                case INFERIEUREGAL        -> cmp <= 0;
+                case INFERIEUR, DIFFERENT -> a < b;
+                case INFERIEUREGAL -> a <= b;
                 default -> false;
             };
-            case DIFFERENT -> c.operation() == TypeOperation.DIFFERENT && cmp == 0;
-            case EGAL -> false; // déjà traité plus haut
-        };
+            case DIFFERENT -> c.operation() == TypeOperation.DIFFERENT && a == b;
+            case EGAL -> false;
+            };
     }
     
     private boolean inference;
