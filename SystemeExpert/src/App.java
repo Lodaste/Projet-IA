@@ -1,5 +1,7 @@
 import java.util.List;
 
+import MOTEURS.MoteurZERO;
+import MOTEURS.MoteurZEROPLUS;
 import Syntaxe.TypeBF;
 import Syntaxe.BaseFait.BaseFait0PLUS;
 import Syntaxe.BaseFait.BaseFaits0;
