@@ -3,7 +3,6 @@ package Syntaxe.Regle;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import Syntaxe.Fait.Fait0;
 import Syntaxe.Fait.Fait0PLUS;
 
 public record Regle0PLUS (String nom, List<Fait0PLUS> antecedent, List<Fait0PLUS> consequent) implements Regle

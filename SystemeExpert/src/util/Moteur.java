@@ -2,10 +2,10 @@ package util;
 import java.util.ArrayList;
 import java.util.List;
 
-import BaseFaits;
-import Syntaxe.*;
 
-public abstract class Moteur {  //differente syntaxe pour les faits
+import Syntaxe.*;
+/*
+public abstract class Moteur {   //differente syntaxe pour les faits
     private List<Regle> BR;
     private BaseFaits BF;
     private ArrayList<Fait> faitsDemandables; //inutile
@@ -68,5 +68,5 @@ public abstract class Moteur {  //differente syntaxe pour les faits
         }
         return estCoherent;
     };
-    */
-}
+    
+}*/

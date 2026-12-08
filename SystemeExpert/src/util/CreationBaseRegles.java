@@ -8,7 +8,7 @@ import Syntaxe.*;
 
 
 //charge BaseRegles.txt et transforme ses lignes en instances de Regle dans une liste numerotee
-public class CreationBaseRegles {
+public class CreationBaseRegles{/* 
     //lit le fichier et construit une regle par ligne
     public static List<Regle> creerBaseRegles(Path chemin) throws IOException {
         List<Regle> regles = new ArrayList<>();
@@ -87,4 +87,4 @@ public class CreationBaseRegles {
             System.out.println(regle);
         }
     }
-}
+*/}

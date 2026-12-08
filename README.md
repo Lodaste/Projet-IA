@@ -1,7 +1,7 @@
 # Projet-IA
 Moteur de fait chainage avant arrière
 
-## Moteur de niveau 0
+## Moteur de niveau 0 (Déprécié)
 
 ### Mise au propre des variables de l'algorithme
 
@@ -22,3 +22,16 @@ Moteur de fait chainage avant arrière
 - VC(mot, règle)  : valeur (*affirmation (V) ou négation (F)*) du mot dans le **conséquent** de la règle
 - bool inf : effectuer une inférence (ou pas)
 - int nbrInf : nombre d'inférences 
+
+## Moteur de niveau 0 (Déprécié)
+
+### Mise au propre des variables de l'algorithme
+
+### Fonctionnement des règles et conditions
+
+ /*                      Exemple
+                    Fait connu	antecedent	Raisonnement	                                Transposition	Résultat
+                    x > 20	    x != 20	    20 est exclu, donc x ne peut pas valoir 20	    20 >= 20	    Vrai
+                    x > 20	    x != 10	    10 est exclu, donc x ne peut pas valoir 10	    20 >= 10	    Vrai
+                    x > 20	    x != 30	    30 est permis, donc x peut valoir 30 ou non	    20 >= 30	Incertain/Faux
+                */
