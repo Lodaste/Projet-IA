@@ -33,7 +33,7 @@ public class MoteurZEROPLUS
     /**
      * @param faitConnu Un fait qu'on prend comme base
      * @param faitAProuver Un fait qu'on veut démontrer
-     * @return Vrai si le fait connu garantit l'antécédant d'une règle.
+     * @return Vrai si le fait connu garantit le fait à prouver (antécédent, but ou conséquent). Faux si ce dernier est faux ou simplement incertain.
      */
     public static boolean implique(Fait0PLUS faitConnu, Fait0PLUS faitAProuver)
     {
