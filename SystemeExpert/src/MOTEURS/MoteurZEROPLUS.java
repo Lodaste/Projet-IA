@@ -23,9 +23,9 @@ public class MoteurZEROPLUS
     private Demandables demandables; // Faire un type propre
 
 
-    public MoteurZEROPLUS(List<Regle0PLUS> BR, BaseFait0PLUS BF) 
+    public MoteurZEROPLUS(BaseRegle0PLUS baseRegles, BaseFait0PLUS BF) 
     {
-        this.BR = new BaseRegle0PLUS(BR); //A faire proprement avec les paquets de règles
+        this.BR = baseRegles; //A faire proprement avec les paquets de règles
         this.BF = BF;
         demandables = new Demandables(null);
     }
