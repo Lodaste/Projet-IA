@@ -133,8 +133,8 @@ public class MoteurZEROPLUS
     public void chainageAvant()
     {
         BF.setType(TypeBF.FAITS_INITIAUX);
-        System.out.println(BF.toString());
-        System.out.println(BR.toString());
+        log(NiveauLog.NORMAL, "---- Faits initiaux\n" + BF);
+        log(NiveauLog.NORMAL, "---- Règles\n" + BR);
         inference = true;
         nbrInf = 0;
         Regle0PLUS regle;
@@ -159,9 +159,11 @@ public class MoteurZEROPLUS
 
                 if (declenchable)
                 {
+                    log(NiveauLog.COMPLET, regle + " déclenchée");
                     for (Fait0PLUS fait : regle.consequent())  //Ajout des conséquents dans la base de fait
                     {
                         BF.add(fait);
+                        log(NiveauLog.COMPLET, "   + " + fait);
                     }
                     
                     iterator.remove(); //retirer la règle courante si déclenchée
@@ -175,8 +177,8 @@ public class MoteurZEROPLUS
         }
 
         BF.setType(TypeBF.FAITS_FINAUX);
-        System.out.println("----\n" +BF.toString());
-
+        log(NiveauLog.AUCUN, "---- Faits finaux\n" + BF);
+        log(NiveauLog.COMPLET, nbrInf + " règle(s) déclenchée(s)");
     }
 
     /**
@@ -185,17 +187,17 @@ public class MoteurZEROPLUS
      */
     public void chainageArriere(Fait0PLUS but)
     {
-        System.out.println(BF.toString());
-        System.out.println(BR.toString());
+        log(NiveauLog.NORMAL, BF.toString());
+        log(NiveauLog.NORMAL, BR.toString());
         demandables.setDemandables(new HashSet<>(faitsDemandables()));
-        System.out.println(demandables.toString());
+        log(NiveauLog.NORMAL, demandables.toString());
 
-        System.out.println("  --> On veut prouver : " + but.toString());
+        log(NiveauLog.NORMAL, "  --> On veut prouver : " + but.toString());
 
         if(demo(but))
-            System.out.println("Le fait " + but.toString() + " est bien déductible"); 
+           log(NiveauLog.AUCUN, "Le fait " + but.toString() + " est bien déductible"); 
         else
-            System.out.println("Le fait " + but.toString() + " n'a pas pu être déduis"); 
+            log(NiveauLog.AUCUN, "Le fait " + but.toString() + " n'a pas pu être déduis"); 
     }
 
     /**
@@ -206,24 +208,31 @@ public class MoteurZEROPLUS
      */
     private boolean demo(Fait0PLUS but)
     {
+        log(NiveauLog.COMPLET, "? " + but);
+
+        profondeur++;
         boolean dem = false;
 
         //Premier cas évident
         dem = conditionVraie(but); // un fait de la BF implique déjà le but -> vrai sinon faux
+        if (dem) log(NiveauLog.COMPLET, "déjà établi par la BF");
 
         //Deuxième cas : le but peut être déduit des règles (BR) à partir de la BF
         for (Regle0PLUS regle : BR.getRegles()) //pour toute règle qui appartient à la BR
         {
             if (peutConclure(regle, but)) // Un conséquent de la règle courante implique le but
-            {
+            {   log(NiveauLog.COMPLET, "essai avec " + regle);
                 //TANT que dem = faux : dem <-VERIF
                 // On s'arrête dès qu'une règle a prouvé le but (dem = vrai)
                 if(!dem)
                 {
                     dem = verif(regle.antecedent());
+                    log(NiveauLog.COMPLET, "prouvé : " + but);
                 }
             }
+            
         }
+        
 
         //*Troisième cas : sinon : voir si b est demandable */
         if(!dem && demandables.getDemandables().contains(but.mot())) //-Si le but est dans les demandables
@@ -239,7 +248,7 @@ public class MoteurZEROPLUS
         // But prouvé (cas 1 ou 2) : on le mémorise dans la BF
         if(dem)
             BF.add(but);
-        
+        log(NiveauLog.COMPLET, (dem ? "✔ " : "✘ ") + but);
         return dem;
     }
 
@@ -363,5 +372,18 @@ public class MoteurZEROPLUS
                 return true;
         }
         return false;
+    }
+
+
+    private NiveauLog niveauLog = NiveauLog.NORMAL;
+    private int profondeur = 0; // pour indenter la trace du chaînage arrière
+
+    public void setNiveauLog(NiveauLog niveau) { this.niveauLog = niveau; }
+
+    /** Affiche le message si le niveau choisi est au moins égal à `minimum`. */
+    private void log(NiveauLog minimum, String message)
+    {
+        if (niveauLog.compareTo(minimum) >= 0)   // AUCUN < NORMAL < COMPLET
+            System.out.println("  ".repeat(profondeur) + message);
     }
 }

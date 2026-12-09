@@ -2,6 +2,7 @@ import java.util.List;
 
 import MOTEURS.MoteurZERO;
 import MOTEURS.MoteurZEROPLUS;
+import MOTEURS.NiveauLog;
 import Syntaxe.TypeBF;
 import Syntaxe.BaseFait.BaseFait0PLUS;
 import Syntaxe.BaseFait.BaseFaits0;
@@ -174,6 +175,8 @@ public class App
 
 
         MoteurZEROPLUS moteur = new MoteurZEROPLUS(BR, BF);
+
+        moteur.setNiveauLog(NiveauLog.COMPLET);
         moteur.chainageAvant();
     }
 
@@ -254,6 +257,7 @@ public class App
 
 
         MoteurZEROPLUS moteur = new MoteurZEROPLUS(BR, BF);
+        moteur.setNiveauLog(NiveauLog.COMPLET);
         moteur.chainageArriere(f("Alerte", TypeOperation.EGAL, new Valeur.Texte("Rester chez soi")));
     }
 
